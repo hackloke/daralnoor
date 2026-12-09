@@ -4,6 +4,7 @@ import {
   calculateShippingCents,
   calculateTaxCents,
   formatCurrency,
+  FREE_SHIPPING_THRESHOLD_KOBO,
 } from '../lib/validation';
 import type { CartItem } from '../types/store';
 
@@ -33,7 +34,10 @@ export function CartDrawer({
   const shippingCents = calculateShippingCents(subtotalCents);
   const taxCents = calculateTaxCents(subtotalCents);
   const totalCents = subtotalCents + shippingCents + taxCents;
-  const freeShippingRemaining = Math.max(0, 12000 - subtotalCents);
+  const freeShippingRemaining = Math.max(
+    0,
+    FREE_SHIPPING_THRESHOLD_KOBO - subtotalCents
+  );
 
   return (
     <div
@@ -189,7 +193,7 @@ export function CartDrawer({
                 </span>
               </div>
               <div className="flex items-center justify-between text-[#55615C]">
-                <span>Estimated Tax</span>
+                <span>Estimated VAT (7.5%)</span>
                 <span className="font-mono tabular-nums text-[#141A18]">
                   {formatCurrency(taxCents)}
                 </span>

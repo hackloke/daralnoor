@@ -28,21 +28,25 @@ export function sanitizeField(value: string, maxLength: number): string {
   return value.trim().replace(/\s+/g, ' ').slice(0, maxLength);
 }
 
-export function formatCurrency(cents: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(cents / 100);
+export const FREE_SHIPPING_THRESHOLD_KOBO = 10000000; // ₦100,000
+export const STANDARD_SHIPPING_KOBO = 500000; // ₦5,000
+
+export function formatCurrency(kobo: number): string {
+  const naira = Math.round(kobo / 100);
+  return `₦${new Intl.NumberFormat('en-NG').format(naira)}`;
 }
 
 export function calculateShippingCents(subtotalCents: number): number {
-  // Complimentary insured shipping on orders $120+
+  // Complimentary insured delivery on orders ₦100,000+
   if (subtotalCents <= 0) return 0;
-  return subtotalCents >= 12000 ? 0 : 1200;
+  return subtotalCents >= FREE_SHIPPING_THRESHOLD_KOBO
+    ? 0
+    : STANDARD_SHIPPING_KOBO;
 }
 
 export function calculateTaxCents(subtotalCents: number): number {
-  return Math.round(subtotalCents * 0.08);
+  // 7.5% Nigerian VAT rounded to the nearest whole Naira (100 kobo)
+  return Math.round((subtotalCents / 100) * 0.075) * 100;
 }
 
 export function generateOrderNumber(): string {

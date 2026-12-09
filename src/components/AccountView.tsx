@@ -109,7 +109,7 @@ export function AccountView({
     street: savedProfile?.street || '',
     city: savedProfile?.city || '',
     postalCode: savedProfile?.postalCode || '',
-    country: savedProfile?.country || 'United States',
+    country: savedProfile?.country || 'Nigeria',
   });
   const [profileErrors, setProfileErrors] = useState<ValidationErrors>({});
   const [savingProfile, setSavingProfile] = useState(false);
@@ -123,7 +123,7 @@ export function AccountView({
       street: savedProfile?.street || '',
       city: savedProfile?.city || '',
       postalCode: savedProfile?.postalCode || '',
-      country: savedProfile?.country || 'United States',
+      country: savedProfile?.country || 'Nigeria',
     });
   }, [savedProfile, user]);
 
@@ -514,7 +514,7 @@ export function AccountView({
                               </span>
                             </div>
                             <div className="flex justify-between text-[#55615C]">
-                              <span>Tax</span>
+                              <span>VAT (7.5%)</span>
                               <span className="font-mono tabular-nums text-[#141A18]">
                                 {formatCurrency(order.taxCents)}
                               </span>

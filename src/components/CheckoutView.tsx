@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { ProductMedia } from './ProductMedia';
+import { STORE_CONTACTS } from '../data/products';
 import { placeOrder } from '../lib/storeService';
 import {
   BLUEPRINT_LIMITS,
@@ -59,7 +60,7 @@ export function CheckoutView({
     street: savedProfile?.street || '',
     city: savedProfile?.city || '',
     postalCode: savedProfile?.postalCode || '',
-    country: savedProfile?.country || 'United States',
+    country: savedProfile?.country || 'Nigeria',
   });
   const [saveAddress, setSaveAddress] = useState(true);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
@@ -84,7 +85,7 @@ export function CheckoutView({
       street: prev.street || savedProfile?.street || '',
       city: prev.city || savedProfile?.city || '',
       postalCode: prev.postalCode || savedProfile?.postalCode || '',
-      country: prev.country || savedProfile?.country || 'United States',
+      country: prev.country || savedProfile?.country || 'Nigeria',
     }));
   }, [savedProfile, user]);
 
@@ -283,7 +284,7 @@ export function CheckoutView({
                 </span>
               </div>
               <div className="flex justify-between text-[#55615C]">
-                <span>Tax</span>
+                <span>VAT (7.5%)</span>
                 <span className="font-mono tabular-nums text-[#141A18]">
                   {formatCurrency(order.taxCents)}
                 </span>
@@ -297,21 +298,37 @@ export function CheckoutView({
             </div>
           </div>
 
-          <div className="pt-6 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onViewOrderHistory}
-              className="px-5 py-2.5 bg-[#14533C] text-white text-sm font-medium hover:bg-[#0E3D2C] transition-colors whitespace-nowrap"
-            >
-              View Order History
-            </button>
-            <button
-              type="button"
-              onClick={onBackToStore}
-              className="px-5 py-2.5 border border-[#E2E6E3] bg-white text-[#141A18] text-sm font-medium hover:border-[#9CA8A2] transition-colors whitespace-nowrap"
-            >
-              Continue Shopping
-            </button>
+          <div className="pt-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onViewOrderHistory}
+                className="px-5 py-2.5 bg-[#14533C] text-white text-sm font-medium hover:bg-[#0E3D2C] transition-colors whitespace-nowrap"
+              >
+                View Order History
+              </button>
+              <button
+                type="button"
+                onClick={onBackToStore}
+                className="px-5 py-2.5 border border-[#E2E6E3] bg-white text-[#141A18] text-sm font-medium hover:border-[#9CA8A2] transition-colors whitespace-nowrap"
+              >
+                Continue Shopping
+              </button>
+            </div>
+            <p className="text-xs text-[#55615C]">
+              Order support:{' '}
+              {STORE_CONTACTS.map((c, i) => (
+                <span key={c.raw}>
+                  {i > 0 && ' · '}
+                  <a
+                    href={c.href}
+                    className="font-mono text-[#141A18] hover:text-[#14533C] underline-offset-2 hover:underline"
+                  >
+                    {c.display}
+                  </a>
+                </span>
+              ))}
+            </p>
           </div>
         </div>
       </section>
@@ -481,7 +498,7 @@ export function CheckoutView({
                       setShipping((s) => ({ ...s, phone: e.target.value }))
                     }
                     className="w-full h-11 px-3.5 bg-[#F8F9F8] border border-[#E2E6E3] text-sm text-[#141A18] focus:outline-none focus:border-[#14533C]"
-                    placeholder="+1 (555) 234-5678"
+                    placeholder="+234 916 256 5122"
                   />
                   {errors.phone && (
                     <p className="text-xs text-[#991B1B] mt-1">{errors.phone}</p>
@@ -504,7 +521,7 @@ export function CheckoutView({
                       setShipping((s) => ({ ...s, country: e.target.value }))
                     }
                     className="w-full h-11 px-3.5 bg-[#F8F9F8] border border-[#E2E6E3] text-sm text-[#141A18] focus:outline-none focus:border-[#14533C]"
-                    placeholder="United States"
+                    placeholder="Nigeria"
                   />
                   {errors.country && (
                     <p className="text-xs text-[#991B1B] mt-1">
@@ -529,7 +546,7 @@ export function CheckoutView({
                       setShipping((s) => ({ ...s, street: e.target.value }))
                     }
                     className="w-full h-11 px-3.5 bg-[#F8F9F8] border border-[#E2E6E3] text-sm text-[#141A18] focus:outline-none focus:border-[#14533C]"
-                    placeholder="420 Crescent Terrace, Apt 3B"
+                    placeholder="14 Admiralty Way, Lekki Phase 1"
                   />
                   {errors.street && (
                     <p className="text-xs text-[#991B1B] mt-1">{errors.street}</p>
@@ -541,7 +558,7 @@ export function CheckoutView({
                     htmlFor="checkout-city"
                     className="block text-xs font-medium text-[#141A18] mb-1.5"
                   >
-                    City
+                    City / State
                   </label>
                   <input
                     id="checkout-city"
@@ -552,7 +569,7 @@ export function CheckoutView({
                       setShipping((s) => ({ ...s, city: e.target.value }))
                     }
                     className="w-full h-11 px-3.5 bg-[#F8F9F8] border border-[#E2E6E3] text-sm text-[#141A18] focus:outline-none focus:border-[#14533C]"
-                    placeholder="Chicago"
+                    placeholder="Lagos"
                   />
                   {errors.city && (
                     <p className="text-xs text-[#991B1B] mt-1">{errors.city}</p>
@@ -564,7 +581,7 @@ export function CheckoutView({
                     htmlFor="checkout-postal"
                     className="block text-xs font-medium text-[#141A18] mb-1.5"
                   >
-                    Postal / ZIP Code
+                    Postal Code
                   </label>
                   <input
                     id="checkout-postal"
@@ -575,7 +592,7 @@ export function CheckoutView({
                       setShipping((s) => ({ ...s, postalCode: e.target.value }))
                     }
                     className="w-full h-11 px-3.5 bg-[#F8F9F8] border border-[#E2E6E3] text-sm text-[#141A18] focus:outline-none focus:border-[#14533C]"
-                    placeholder="60611"
+                    placeholder="106104"
                   />
                   {errors.postalCode && (
                     <p className="text-xs text-[#991B1B] mt-1">
@@ -754,7 +771,7 @@ export function CheckoutView({
                     <span className="font-mono font-medium text-[#141A18] tabular-nums">
                       {formatCurrency(totalCents)}
                     </span>
-                    . Insured delivery is complimentary on orders of $120 or more. Please ensure your phone number and postal address above are accurate for courier verification.
+                    . Insured delivery is complimentary on orders of ₦100,000 or more. Please ensure your phone number and address above are accurate for courier verification.
                   </p>
                 </div>
               )}
@@ -829,7 +846,7 @@ export function CheckoutView({
               </span>
             </div>
             <div className="flex justify-between text-[#55615C]">
-              <span>Estimated Tax (8%)</span>
+              <span>Estimated VAT (7.5%)</span>
               <span className="font-mono tabular-nums text-[#141A18]">
                 {formatCurrency(taxCents)}
               </span>
@@ -840,6 +857,26 @@ export function CheckoutView({
                 {formatCurrency(totalCents)}
               </span>
             </div>
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-[#E2E6E3] text-xs text-[#55615C] space-y-1">
+            <p className="font-medium text-[#141A18]">Need assistance?</p>
+            <p>
+              Call or WhatsApp{' '}
+              <a
+                href={STORE_CONTACTS[0].href}
+                className="font-mono text-[#14533C] hover:underline"
+              >
+                {STORE_CONTACTS[0].display}
+              </a>{' '}
+              or{' '}
+              <a
+                href={STORE_CONTACTS[1].href}
+                className="font-mono text-[#14533C] hover:underline"
+              >
+                {STORE_CONTACTS[1].display}
+              </a>
+            </p>
           </div>
         </aside>
       </div>

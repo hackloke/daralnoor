@@ -3,6 +3,11 @@ import type { Product } from '../types/store';
 export const HERO_IMAGE =
   '/src/assets/images/hero_islamic_store_1796814160791.jpg';
 
+export const STORE_CONTACTS = [
+  { display: '+234 916 256 5122', href: 'tel:+2349162565122', raw: '+2349162565122' },
+  { display: '+234 816 208 5001', href: 'tel:+2348162085001', raw: '+2348162085001' },
+] as const;
+
 export const PRODUCTS: Product[] = [
   {
     id: 'mushaf-madinah-clothbound',
@@ -11,7 +16,7 @@ export const PRODUCTS: Product[] = [
     category: 'books',
     categoryLabel: 'Books',
     origin: 'Medina Press',
-    priceCents: 4800,
+    priceCents: 2850000,
     image: '/src/assets/images/product_quran_edition_1796814165980.jpg',
     variants: [
       'Medium (17 × 24 cm)',
@@ -37,7 +42,7 @@ export const PRODUCTS: Product[] = [
     category: 'materials',
     categoryLabel: 'Islamic Materials',
     origin: 'Konya Atelier',
-    priceCents: 8600,
+    priceCents: 5200000,
     image: '/src/assets/images/product_prayer_mat_1796814162937.jpg',
     variants: ['Sage & Ivory (70 × 115 cm)', 'Limestone & Brass (70 × 115 cm)'],
     defaultVariant: 'Sage & Ivory (70 × 115 cm)',
@@ -59,7 +64,7 @@ export const PRODUCTS: Product[] = [
     category: 'clothing',
     categoryLabel: 'Clothing',
     origin: 'Dubai Tailoring',
-    priceCents: 11800,
+    priceCents: 7800000,
     image: '/src/assets/images/product_linen_thobe_1796814165176.jpg',
     variants: ['54 (S)', '56 (M)', '58 (L)', '60 (XL)'],
     defaultVariant: '56 (M)',
@@ -81,7 +86,7 @@ export const PRODUCTS: Product[] = [
     category: 'materials',
     categoryLabel: 'Islamic Materials',
     origin: 'Amman Craft',
-    priceCents: 7400,
+    priceCents: 4450000,
     image: '/src/assets/images/product_tasbih_oud_1796814161400.jpg',
     variants: [
       'Complete Gift Set',
@@ -107,7 +112,7 @@ export const PRODUCTS: Product[] = [
     category: 'clothing',
     categoryLabel: 'Clothing',
     origin: 'Istanbul Studio',
-    priceCents: 13400,
+    priceCents: 9200000,
     image: '/src/assets/images/product_silk_abaya_1796814170195.jpg',
     variants: ['52 (Petite)', '54 (Small)', '56 (Medium)', '58 (Tall)'],
     defaultVariant: '56 (Medium)',
@@ -129,7 +134,7 @@ export const PRODUCTS: Product[] = [
     category: 'books',
     categoryLabel: 'Books',
     origin: 'Oxford & Cairo',
-    priceCents: 6400,
+    priceCents: 3900000,
     artworkVariant: 'hadith-book',
     variants: ['Two-Volume Slipcase', 'Single-Volume Study'],
     defaultVariant: 'Two-Volume Slipcase',
@@ -151,7 +156,7 @@ export const PRODUCTS: Product[] = [
     category: 'books',
     categoryLabel: 'Books',
     origin: 'Dar Al-Noor Press',
-    priceCents: 4200,
+    priceCents: 2450000,
     artworkVariant: 'history-book',
     variants: ['Cloth Hardcover', 'Collector Slipcase'],
     defaultVariant: 'Cloth Hardcover',
@@ -172,7 +177,7 @@ export const PRODUCTS: Product[] = [
     category: 'materials',
     categoryLabel: 'Islamic Materials',
     origin: 'Bursa Woodworks',
-    priceCents: 5400,
+    priceCents: 3200000,
     artworkVariant: 'walnut-stand',
     variants: ['Oiled Walnut (32 cm)', 'Smoked Oak (32 cm)'],
     defaultVariant: 'Oiled Walnut (32 cm)',
@@ -193,7 +198,7 @@ export const PRODUCTS: Product[] = [
     category: 'clothing',
     categoryLabel: 'Clothing',
     origin: 'Istanbul Studio',
-    priceCents: 5200,
+    priceCents: 3150000,
     artworkVariant: 'hijab-trio',
     variants: ['Stone Neutral Trio', 'Botanical Emerald Trio'],
     defaultVariant: 'Stone Neutral Trio',

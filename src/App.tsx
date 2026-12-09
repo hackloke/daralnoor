@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { ArrowRight, Check, Plus, Search } from 'lucide-react';
+import { ArrowRight, Check, Phone, Plus, Search } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Navbar, type ActiveView } from './components/Navbar';
 import { ProductMedia } from './components/ProductMedia';
@@ -8,7 +8,12 @@ import { ProductDetailView } from './components/ProductDetailView';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutView } from './components/CheckoutView';
 import { AccountView } from './components/AccountView';
-import { CATEGORY_OPTIONS, HERO_IMAGE, PRODUCTS } from './data/products';
+import {
+  CATEGORY_OPTIONS,
+  HERO_IMAGE,
+  PRODUCTS,
+  STORE_CONTACTS,
+} from './data/products';
 import { auth, signInWithGoogle, signOutUser } from './lib/firebase';
 import { fetchUserProfile } from './lib/storeService';
 import { formatCurrency } from './lib/validation';
@@ -509,9 +514,26 @@ function StorefrontApp() {
                     <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#141A18] leading-tight text-balance mb-4">
                       Built for quiet devotion and generational use.
                     </h2>
-                    <p className="text-[15px] text-[#55615C] leading-relaxed">
+                    <p className="text-[15px] text-[#55615C] leading-relaxed mb-6">
                       Every edition, woven prayer rug, and modest garment at Dar Al-Noor is produced in direct partnership with independent binders in Medina, shuttle-loom weavers in Konya, and family tailoring workshops in Istanbul and Dubai.
                     </p>
+                    <div className="pt-5 border-t border-[#E2E6E3] space-y-2 text-xs">
+                      <p className="font-medium text-[#141A18]">
+                        Direct Inquiries &amp; Concierge Orders
+                      </p>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[#55615C]">
+                        {STORE_CONTACTS.map((contact) => (
+                          <a
+                            key={contact.raw}
+                            href={contact.href}
+                            className="inline-flex items-center gap-1.5 font-mono text-[#14533C] hover:underline whitespace-nowrap"
+                          >
+                            <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{contact.display}</span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
                   </div>
 
                   <div className="lg:col-span-7 space-y-8">
@@ -529,15 +551,15 @@ function StorefrontApp() {
                           24 hrs
                         </p>
                         <p className="text-xs text-[#55615C] mt-1 leading-relaxed">
-                          Insured worldwide dispatch from our warehouse with full order tracking.
+                          Insured nationwide &amp; international dispatch with full order tracking.
                         </p>
                       </div>
                       <div>
                         <p className="font-mono text-2xl font-medium text-[#141A18] tabular-nums">
-                          $120+
+                          ₦100k+
                         </p>
                         <p className="text-xs text-[#55615C] mt-1 leading-relaxed">
-                          Complimentary insured shipping and 30-day returns on every qualifying order.
+                          Complimentary insured delivery and 30-day returns on every qualifying order.
                         </p>
                       </div>
                     </div>
@@ -667,7 +689,7 @@ function StorefrontApp() {
           </div>
 
           <div className="md:col-span-4 space-y-2 text-xs">
-            <p className="font-semibold text-[#141A18] mb-2">Customer Care</p>
+            <p className="font-semibold text-[#141A18] mb-2">Customer Care &amp; Contact</p>
             <button
               type="button"
               onClick={() => {
@@ -685,6 +707,18 @@ function StorefrontApp() {
             >
               Shopping Bag ({cartCount})
             </button>
+            <div className="pt-2 space-y-1.5">
+              {STORE_CONTACTS.map((contact) => (
+                <a
+                  key={contact.raw}
+                  href={contact.href}
+                  className="flex items-center gap-1.5 font-mono text-[#141A18] hover:text-[#14533C] transition-colors whitespace-nowrap"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#14533C]" aria-hidden="true" />
+                  <span>{contact.display}</span>
+                </a>
+              ))}
+            </div>
             <p className="text-[#55615C] pt-3">
               © {new Date().getFullYear()} Dar Al-Noor Goods. All rights reserved.
             </p>

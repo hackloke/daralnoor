@@ -165,7 +165,7 @@ export function ProductDetailView({
             <div className="flex items-start gap-2.5">
               <Truck className="w-4 h-4 text-[#14533C] shrink-0 mt-0.5" aria-hidden="true" />
               <span>
-                Complimentary insured shipping on orders over $120. Dispatched within 24 hours in archival protective packaging.
+                Complimentary insured delivery on orders over ₦100,000. Dispatched within 24 hours in archival protective packaging.
               </span>
             </div>
             <div className="flex items-start gap-2.5">

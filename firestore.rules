@@ -66,10 +66,10 @@ service cloud.firestore {
       && data.orderNumber is string && data.orderNumber.size() == 10 && data.orderNumber.matches('^DAN-[0-9]{6}$')
       && data.userId is string && data.userId == request.auth.uid && isValidId(data.userId)
       && data.status is string && data.status in ['confirmed', 'preparing', 'shipped', 'delivered', 'cancelled']
-      && data.subtotalCents is int && data.subtotalCents >= 100 && data.subtotalCents <= 10000000
-      && data.shippingCents is int && data.shippingCents >= 0 && data.shippingCents <= 50000
-      && data.taxCents is int && data.taxCents >= 0 && data.taxCents <= 2000000
-      && data.totalCents is int && data.totalCents >= 100 && data.totalCents <= 12000000
+      && data.subtotalCents is int && data.subtotalCents >= 100 && data.subtotalCents <= 5000000000
+      && data.shippingCents is int && data.shippingCents >= 0 && data.shippingCents <= 50000000
+      && data.taxCents is int && data.taxCents >= 0 && data.taxCents <= 1000000000
+      && data.totalCents is int && data.totalCents >= 100 && data.totalCents <= 6050000000
       && data.totalCents == (data.subtotalCents + data.shippingCents + data.taxCents)
       && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 50
       && data.paymentMethod is string && data.paymentMethod in ['card', 'cod']
@@ -101,7 +101,7 @@ service cloud.firestore {
       && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
       && data.category is string && data.category in ['books', 'materials', 'clothing']
       && data.variant is string && data.variant.size() >= 1 && data.variant.size() <= 60
-      && data.unitPriceCents is int && data.unitPriceCents >= 100 && data.unitPriceCents <= 5000000
+      && data.unitPriceCents is int && data.unitPriceCents >= 100 && data.unitPriceCents <= 500000000
       && data.quantity is int && data.quantity >= 1 && data.quantity <= 20
       && data.lineTotalCents is int && data.lineTotalCents == (data.unitPriceCents * data.quantity)
       && data.createdAt is timestamp;
