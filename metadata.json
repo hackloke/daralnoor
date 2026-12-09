@@ -1,0 +1,6 @@
+{
+  "name": "Dar Al-Noor — Islamic Books, Materials & Modest Attire",
+  "description": "A modern boutique Islamic storefront offering scholarly books, woven prayer mats, artisanal Islamic materials, and tailored modest clothing with secure checkout and customer order history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile and saved default shipping preferences strictly isolated to the account owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Customer full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Customer email address."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "description": "Optional customer phone number for delivery notifications."
+        },
+        "street": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Saved default street address."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Saved default city."
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24,
+          "description": "Saved default postal code."
+        },
+        "country": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Saved default country."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "street",
+        "city",
+        "postalCode",
+        "country",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record created during secure checkout and viewed in order history.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^DAN-[0-9]{6}$",
+          "description": "Human-readable order confirmation number."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "preparing", "shipped", "delivered", "cancelled"],
+          "description": "Fulfillment lifecycle status of the order."
+        },
+        "subtotalCents": {
+          "type": "integer",
+          "description": "Order subtotal in minor currency units (cents)."
+        },
+        "shippingCents": {
+          "type": "integer",
+          "description": "Shipping fee in cents."
+        },
+        "taxCents": {
+          "type": "integer",
+          "description": "Estimated tax in cents."
+        },
+        "totalCents": {
+          "type": "integer",
+          "description": "Total charged amount in cents (subtotal + shipping + tax)."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total unit quantity across order line items."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["card", "cod"],
+          "description": "Selected payment method (card or cash on delivery)."
+        },
+        "cardLast4": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4,
+          "pattern": "^([0-9]{4})?$",
+          "description": "Last 4 digits of payment card when paymentMethod is card, empty string for cod."
+        },
+        "shippingName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Recipient full name."
+        },
+        "shippingEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Recipient email for confirmation."
+        },
+        "shippingPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30,
+          "description": "Recipient phone number."
+        },
+        "shippingStreet": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Delivery street address."
+        },
+        "shippingCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Delivery city."
+        },
+        "shippingPostalCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "description": "Delivery postal or ZIP code."
+        },
+        "shippingCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Delivery country."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was placed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was last updated."
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "status",
+        "subtotalCents",
+        "shippingCents",
+        "taxCents",
+        "totalCents",
+        "itemCount",
+        "paymentMethod",
+        "cardLast4",
+        "shippingName",
+        "shippingEmail",
+        "shippingPhone",
+        "shippingStreet",
+        "shippingCity",
+        "shippingPostalCode",
+        "shippingCountry",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Immutable line item belonging to an order subcollection.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent order document ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID matching the parent order."
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog product identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Product title snapshot at purchase time."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["books", "materials", "clothing"],
+          "description": "Product category snapshot."
+        },
+        "variant": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Selected size, edition, or finish snapshot."
+        },
+        "unitPriceCents": {
+          "type": "integer",
+          "description": "Unit price in cents at purchase time."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Quantity purchased for this line item."
+        },
+        "lineTotalCents": {
+          "type": "integer",
+          "description": "Calculated line item total (unitPriceCents * quantity)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when line item was recorded."
+        }
+      },
+      "required": [
+        "orderId",
+        "userId",
+        "productId",
+        "title",
+        "category",
+        "variant",
+        "unitPriceCents",
+        "quantity",
+        "lineTotalCents",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and saved shipping details accessible only by the authenticated owner."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders scoped strictly to their owner UID for checkout and order history."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Immutable line items atomically created alongside their parent order."
+    }
+  }
+}
